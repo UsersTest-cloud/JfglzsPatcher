@@ -8,7 +8,8 @@
 
 - 发布页：<https://github.com/UsersTest-cloud/JfglzsPatcher/releases/tag/v13.5>
 - 图片伪装包：`JfglzsPatcher-13.5-Packed.jpg`
-  - 下载后改后缀为 `.zip`，密码 `123` 解压，得到 `JfglzsPatcher.exe`
+  - 下载后改后缀为 `.txt`（或任意非 `.zip` 后缀），7-Zip → 打开压缩包，密码 `123` 解压，得到 `JfglzsPatcher.exe`
+  - 注意：**不要改成 `.zip`** —— 7-Zip 对 `.zip` 后缀要求文件头必须是 zip，会报“非压缩包”；其他后缀会自动扫描偏移
 
 ## 官网页面
 
