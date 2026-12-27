@@ -34,11 +34,12 @@
 - 新增 release 图片伪装包：`binary\JfglzsPatcher-13.5-Packed.jpg`，实为 AES-256 加密 ZIP（密码 `123`），内含 `JfglzsPatcher.exe` 与一张图片；改后缀为 `.zip`、输入密码 `123` 解压即可。
 - `build.ps1` 新增编译 `hotkey.rc` → `hotkey.res`，并与 `app.res` 一起链接。
 - 修复“设置热键”点击无反应：此前 `hotkey.res` 编译后未重新链接进 EXE，`.rsrc` 里没有 DIALOG 资源；同时为 `hotkey.rc` 添加 `#pragma code_page(65001)` 防止中文乱码。
+- 修复设置热键点“确定”后崩溃（0xc0000005）：`HotkeyDlgProc` 原先在 `WM_NCCREATE` 里取 `lpCreateParams`，但 `DialogBoxParamW` 的参数是通过 `WM_INITDIALOG` 的 `lParam` 传入的，导致 `GWLP_USERDATA` 为空指针；改为在 `WM_INITDIALOG` 保存状态。
 - 重新生成 release 图片伪装包（含新 EXE）并覆盖上传。
 - 最新构建 SHA-256：
 
 ```text
-567B5947309B79FE268FBBD426E6925FBB7EDD12EE8CC6CEAE85F8D5880816A2
+AF8456EFD1D80A192552B60821A4C8D4231AF6082DBCE158928167D1C152EE18
 ```
 
 

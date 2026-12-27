@@ -65,16 +65,20 @@ struct HotkeyDlgState { wchar_t buf[32]; DWORD key; bool ok; };
 
 static LRESULT CALLBACK HotkeyDlgProc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp) {
     HotkeyDlgState* st = nullptr;
-    if (msg == WM_NCCREATE) {
-        CREATESTRUCTW* cs = (CREATESTRUCTW*)lp;
-        st = (HotkeyDlgState*)cs->lpCreateParams;
+    if (msg == WM_INITDIALOG) {
+        st = (HotkeyDlgState*)lp;
         SetWindowLongPtrW(dlg, GWLP_USERDATA, (LONG_PTR)st);
-    } else {
-        st = (HotkeyDlgState*)GetWindowLongPtrW(dlg, GWLP_USERDATA);
+        if (st) {
+            if (st->buf[0]) SetDlgItemTextW(dlg, 1001, st->buf);
+            SetFocus(GetDlgItem(dlg, 1001));
+        }
+        return TRUE;
     }
+    st = (HotkeyDlgState*)GetWindowLongPtrW(dlg, GWLP_USERDATA);
     switch (msg) {
     case WM_COMMAND:
         if (LOWORD(wp) == IDOK) {
+            if (!st) { EndDialog(dlg, IDCANCEL); return 0; }
             wchar_t t[32] = {};
             GetDlgItemTextW(dlg, 1001, t, 32);
             if (!t[0]) { MessageBoxW(dlg, L"请输入主键字符。", L"热键", MB_ICONWARNING); return 0; }
@@ -95,7 +99,7 @@ static LRESULT CALLBACK HotkeyDlgProc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp) 
         EndDialog(dlg, IDCANCEL);
         return 0;
     }
-    return DefWindowProcW(dlg, msg, wp, lp);
+    return FALSE;
 }
 
 static void SetHotkeyFromDialog(HWND hwnd) {
