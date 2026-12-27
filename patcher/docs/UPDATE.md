@@ -43,7 +43,7 @@
 - 最新构建 SHA-256：
 
 ```text
-8CBB1EE53B6E6FBAF407211AD23138658CEDF794D24A8871F9CA298325292F6A
+9515FB96526757FBAE0D06CF81E2E91679222CE55CF2173F410946A0D23B0107
 ```
 
 ## 2026-12-27（v1.0 更新说明）
@@ -56,11 +56,12 @@
 - **恢复提权入口**：`RestoreRunAsMenu()` 重建被产品删除的 `HKCR\*\shell\runas`、`exefile\shell\runas2`、`Directory\shell\runas` 及其 `command` 子键。
 - **绕过 `DisableCMD`**：`cmd.exe /c bcdedit /enum` 改为 `bcdedit.exe /enum`。
 - **修复主线程阻塞**：`StartMsiexecThread()` 把 `msiexec /x` 放后台线程；卸载补丁/暴力卸载改为后台执行（`RunActionAsync()` + `WM_APP_ACTION_DONE`），主界面保持响应，不再一直转圈。
+- **修复“关不干净，进程又回来”**：`KillProcesses()` 原名单只有 `jfglzsn`/`przs`/`about`/`set`/`zy`/`zmserv`，漏掉产品的**随机名副本进程**（`f`~`o` 4-5 个字母，如 `fdoo.exe`）。已加入随机名进程识别并结束；`TempDisable()` 改为连续 6 轮（`StopDeleteService` + `KillProcesses`，间隔 400ms）以对抗自恢复。
 - **杀毒误报说明**：修改注册表 ACL、写 runas 键属于敏感行为，火绒/360 等可能误报；请在信任区中加入 `JfglzsPatcher.exe`，或测试时暂时关闭防护。这是误报，不是病毒。
 - 最新构建 SHA-256：
 
 ```text
-8CBB1EE53B6E6FBAF407211AD23138658CEDF794D24A8871F9CA298325292F6A
+9515FB96526757FBAE0D06CF81E2E91679222CE55CF2173F410946A0D23B0107
 ```
 
 
