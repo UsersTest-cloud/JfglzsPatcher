@@ -21,6 +21,9 @@
 # ---- 原版根 README：仅本地保留 ----
 /README_O.md
 
+# ---- 官网页面：仅本地/独立部署，不进仓库 ----
+/web/
+
 # ---- 构建中间产物 ----
 /patcher/build/*.res
 /patcher/build/*.o

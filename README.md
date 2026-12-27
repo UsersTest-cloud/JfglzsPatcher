@@ -10,6 +10,15 @@
 - 图片伪装包：`JfglzsPatcher-13.5-Packed.jpg`
   - 下载后改后缀为 `.zip`，密码 `123` 解压，得到 `JfglzsPatcher.exe`
 
+## 官网页面
+
+官网页面源码在本地 `web/` 目录（`web/index.html` 与 `web/assets/`），**不在本仓库**，需单独部署：
+
+- `web/index.html`
+- `web/assets/_www.jfglzs.com.jpg`
+
+部署后访问 <https://jf.toolteem-space.xyz>。
+
 ## 目录
 
 - analysis：MSI 表、CAB 解包文本、配置文件等分析输出
