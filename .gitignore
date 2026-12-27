@@ -15,6 +15,12 @@
 # ---- references：公开参考项目（含嵌套 git 仓库），不提交 ----
 /references/
 
+# ---- 成品与 release 包：只在 GitHub Releases 提供，不进仓库 ----
+/patcher/binary/
+
+# ---- 原版根 README：仅本地保留 ----
+/README_O.md
+
 # ---- 构建中间产物 ----
 /patcher/build/*.res
 /patcher/build/*.o
