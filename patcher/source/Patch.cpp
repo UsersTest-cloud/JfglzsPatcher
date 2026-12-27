@@ -22,6 +22,12 @@ static bool ContainsText(const std::wstring& p, const std::string& needle) {
     return data.find(needle) != std::string::npos;
 }
 
+static bool IsRandomProcessStem(const std::wstring& s) {
+    // 产品随机名为 f~o 的 4~5 个小写字母
+    return s.size() >= 4 && s.size() <= 5 &&
+           std::all_of(s.begin(), s.end(), [](wchar_t c) { return c >= L'f' && c <= L'o'; });
+}
+
 static void KillProcesses(const LogFn& log) {
     const std::vector<std::wstring> names = {L"jfglzsn.exe", L"przs.exe", L"about.exe", L"set.exe", L"zy.exe", L"zmserv.exe"};
     HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
@@ -32,6 +38,13 @@ static void KillProcesses(const LogFn& log) {
         do {
             bool match = false;
             for (const auto& n : names) if (_wcsicmp(pe.szExeFile, n.c_str()) == 0) { match = true; break; }
+            if (!match) {
+                // 随机名副本进程（f~o 4~5 个字母，如 fdoo.exe）
+                std::wstring stem = pe.szExeFile;
+                size_t dot = stem.find_last_of(L'.');
+                if (dot != std::wstring::npos) stem = stem.substr(0, dot);
+                if (IsRandomProcessStem(stem)) match = true;
+            }
             if (!match) continue;
             HANDLE h = OpenProcess(PROCESS_TERMINATE, FALSE, pe.th32ProcessID);
             if (h) {
@@ -371,9 +384,13 @@ void VerifyState(const LogFn& log) {
 
 void TempDisable(const LogFn& log) {
     log(L"=== 临时关闭（不删除 Run 项、不改策略、不写持久项）===");
-    StopDeleteService(log);
-    KillProcesses(log);
-    log(L"已临时关闭产品进程与服务；Run 项与策略保持不变，重启后恢复。");
+    for (int round = 0; round < 6; ++round) {
+        StopDeleteService(log);
+        KillProcesses(log);
+        // 产品会从隐藏副本/随机副本自恢复，隔一点时间再杀一轮，直到稳定
+        if (round < 5) Sleep(400);
+    }
+    log(L"已临时关闭产品进程与服务（含随机名副本）；Run 项与策略保持不变，重启后恢复。");
 }
 
 void RunWatchdog() {
