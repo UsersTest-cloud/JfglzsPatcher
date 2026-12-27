@@ -1,0 +1,332 @@
+
+=== Property ===
+AppsShutdownOption | All
+DiskPrompt | [1]
+UpgradeCode | {889304E1-D8E4-48D2-ABC5-0F12B934A7F6}
+ButtonText_Install | 安装(&I)
+ButtonText_Remove | 删除(&R)
+ButtonText_Repair | 修复(&R)
+RUNAPPLICATION | 1
+BannerBitmap | banner
+AI_LOG_CHECKBOX | 1
+AI_BITMAP_DISPLAY_MODE | 0
+ButtonText_Next | 下一步(&N) >
+RemoveIcon | removico
+AI_CF_TITLE_TEXT_STYLE | {\CfTitleFont}
+AI_SHORTCUTTABLE_FLAGSCOLUMN | AwAAAAEAAABfAAEAAAAxAAMAAABfAF8AMQABAAAAMQADAAAAXwBfADIAAQAAADEA
+EnableUserControl | 1
+ProductVersion | 13.5
+INSTALLLEVEL | 3
+AI_Init_FolderDlg | [AI_ButtonText_Next_Orig]:[ButtonText_Next]:AI_INSTALL|[ButtonText_Next]:[[AI_CommitButton]]:AI_INSTALL|[AI_Text_Next_Orig]:[Text_Next]:AI_INSTALL|[Text_Next]:[Text_Install]:AI_INSTALL
+SecureCustomProperties | OLDPRODUCTS;AI_NEWERPRODUCTFOUND;AI_SETUPEXEPATH;SETUPEXEDIR
+AI_FINDEXE_TITLE | 选择 学生机房管理助手 安装包
+AI_ThemeStyle | default
+Manufacturer | ZM软件工作室
+UpDirIcon | Up
+ARPURLINFOABOUT | www.jfglzs.com
+CtrlEvtchanges | 更改
+ARPURLUPDATEINFO | www.jfglzs.com
+CtrlEvtRepairing | 正在修复
+CtrlEvtremoves | 删除
+PROMPTROLLBACKCOST | P
+DialogBitmap | dialog
+ProductLanguage | 2052
+ALLUSERS | 1
+ButtonText_Reset | 重置(&R)
+WindowsTypeNT40 | Windows NT 4.0
+ARPCOMMENTS | 此 Installer 数据库包含了安装 学生机房管理助手 所需的逻辑和数据。
+WindowsTypeNT40Display | Windows NT 4.0
+AI_APP_FILE | [#set.exe]
+ButtonText_Finish | 完成(&F)
+ARPNOMODIFY | 1
+CTRLS | 2
+ButtonText_Ignore | 忽略(&I)
+ProductCode | {68142422-35DE-4908-8379-F6F388D7435A}
+ButtonText_Decline | 拒绝(&D)
+WindowsType9XDisplay | Windows 9x/ME
+AiPrerequisitesColums | PrereqLabel,PrereqReq,PrereqFound,PrereqAction
+ButtonText_Browse | 浏览(&O)...
+NewDirIcon | New
+ButtonText_Exit | 退出(&E)
+CtrlEvtrepairs | 修复
+DefaultUIFont | DlgFont8
+ButtonText_OK | 确定
+ErrorDialog | ErrorDlg
+ProductName | 学生机房管理助手
+AI_CommitButton | ButtonText_Install
+ButtonText_Cancel | 取消
+ExclamationIcon | exclamic
+WindowsType9X | Windows 9x/ME
+ButtonText_No | 否(&N)
+CtrlEvtChanging | 正在更改
+Text_Next | 下一步(N)
+ButtonText_Resume | 恢复(&R)
+ButtonText_Yes | 是(&Y)
+Wizard | 安装向导
+ButtonText_Retry | 重试(&R)
+ButtonText_Return | 返回(&R)
+ButtonText_Accept | 接受(&A)
+DlgTitleFont | {\DlgFontBold8}
+CtrlEvtRemoving | 正在删除
+InstallMode | 典型
+InstallModeComplete | 完全
+InstallModeCustom | 自定义
+InstallerIcon | insticon
+TabBackground | tabback
+InstallModeTypical | 典型
+ButtonText_Back | < 上一步(&B)
+Setup | 安装
+AI_EXE_EXTRACTION_FOLDER | [AppDataFolder]ZM软件工作室\学生机房管理助手 13.5\install
+Progress1 | 正在安装
+Progress2 | 安装
+Text_Install | 安装(I)
+AI_FrameColor | steelblue
+CompleteSetupIcon | completi
+AiStyleConditions |  
+CustomSetupIcon | custicon
+InfoIcon | info
+RepairIcon | repairic
+AI_PACKAGE_TYPE | Intel
+AI_BUILD_NAME | DefaultBuild
+
+=== File ===
+X.exe | X.exe | 360极速浏~1.EXE|360 极速浏览器X.exe | 120832 | 1.0.0.0 | 0 | 0 | 16
+set.exe | set.exe | set.exe | 240128 | 1.0.0.0 | 0 | 0 | 1
+about.exe | about.exe | about.exe | 427520 | 1.0.0.0 | 0 | 0 | 18
+Firefox.exe | Firefox.exe | Firefox.exe | 82432 | 1.0.0.0 | 0 | 0 | 13
+GoogleChrome.exe | GoogleChrome.exe | GOOGLE~1.EXE|Google Chrome.exe | 195584 | 121.0.0.0 | 0 | 0 | 8
+InternetExplore.lnk | url | INTERN~1.LNK|Internet   Explore.lnk | 715 |  |  | 0 | 9
+url | url | 百度搜索&网~1.URL|百度搜索&网址导航.url | 233 |  |  | 0 | 11
+MicrosoftEdge.exe | MicrosoftEdge.exe | MICROS~1.EXE|Microsoft Edge.exe | 110592 | 1.0.0.0 | 0 | 0 | 15
+zy.exe | zy.exe | zy.exe | 24576 | 1.0.0.0 | 2052 | 0 | 32
+_www.jfglzs.com.jpg_5 | _www.jfglzs.com.jpg | 壁纸6_WW~1.JPG|壁纸6_www.jfglzs.com.jpg | 1408654 |  |  | 0 | 24
+_www.jfglzs.com.jpg | _www.jfglzs.com.jpg | 壁纸1_WW~1.JPG|壁纸1_www.jfglzs.com.jpg | 1249666 |  |  | 0 | 19
+exe | exe | 360安全浏览器.exe | 212480 | 10.1.0.0 | 0 | 0 | 6
+exe_1 | exe_1 | 2345加速~1.EXE|2345加速浏览器.exe | 90624 | 10.0.0.0 | 0 | 0 | 7
+QQ.exe | QQ.exe | QQ浏览器.exe | 90624 | 1.0.0.0 | 0 | 0 | 14
+uninstall.exe | uninstall.exe | UNINST~1.EXE|uninstall.exe | 136704 | 1.0.0.0 | 0 | 0 | 3
+_www.jfglzs.com.jpg_3 | _www.jfglzs.com.jpg | 壁纸4_WW~1.JPG|壁纸4_www.jfglzs.com.jpg | 1424672 |  |  | 0 | 22
+regqxoff.ini | yl.reg | regqxoff.ini | 71 |  |  | 0 | 5
+_www.jfglzs.com.jpg_1 | _www.jfglzs.com.jpg | 壁纸2_WW~1.JPG|壁纸2_www.jfglzs.com.jpg | 2342596 |  |  | 0 | 20
+exe_5 | exe_5 | 双核浏览器.exe | 145920 | 78.0.0.0 | 0 | 0 | 26
+jfglzsn.exe | jfglzsn.exe | jfglzsn.exe | 197120 | 10.2.0.0 | 0 | 0 | 29
+regini.exe | regini.exe | regini.exe | 33792 | 5.1.2600.0 | 1033 | 0 | 2
+_www.jfglzs.com.jpg_2 | _www.jfglzs.com.jpg | 壁纸3_WW~1.JPG|壁纸3_www.jfglzs.com.jpg | 1988614 |  |  | 0 | 21
+przs.exe | przs.exe | przs.exe | 247808 | 1.0.0.0 | 0 | 0 | 17
+zmserv.exe | zmserv.exe | zmserv.exe | 93184 | 1.0.0.0 | 0 | 0 | 10
+_www.jfglzs.com.jpg_4 | _www.jfglzs.com.jpg | 壁纸5_WW~1.JPG|壁纸5_www.jfglzs.com.jpg | 1014885 |  |  | 0 | 23
+hmd_local.txt | yl.reg | HMD_LO~1.TXT|hmd_local.txt | 1495 |  |  | 0 | 30
+hosts | yl.reg | hosts | 0 |  |  | 0 | 31
+yl.wav | yl.reg | yl.wav | 9850 |  |  | 2 | 28
+exe_3 | exe_3 | 360极速浏览器.exe | 61952 | 1.0.0.0 | 0 | 0 | 12
+exe_4 | exe_4 | 极速浏览器.exe | 202752 | 78.0.0.0 | 0 | 0 | 25
+huifu.wav | yl.reg | huifu.wav | 410 |  |  | 2 | 27
+regqx.ini | yl.reg | regqx.ini | 256 |  |  | 0 | 4
+
+=== Directory ===
+APPDIR | TARGETDIR | APPDIR:.
+TARGETDIR |  | SourceDir
+SHORTCUTDIR | TARGETDIR | SHORTC~1|SHORTCUTDIR
+DesktopFolder | TARGETDIR | DESKTO~1|DesktopFolder
+zy_Dir | APPDIR | zy
+wallpaper_Dir | APPDIR | WALLPA~1|wallpaper
+
+=== Component ===
+SHORTCUTDIR | {331816F1-BCBA-470C-8AD9-88491C7E35B9} | SHORTCUTDIR | 0 |  | 
+X.exe | {8B4FABEA-218F-4D30-9AEB-18072BE4FA79} | zy_Dir | 0 |  | X.exe
+set.exe | {99366058-4F8B-4E3F-B4D8-910F17DF2750} | APPDIR | 0 |  | set.exe
+about.exe | {0BD61694-9DCB-4E8C-8D3B-D7739B85C819} | APPDIR | 0 |  | about.exe
+Firefox.exe | {9430FD49-457F-42A8-9E27-BEBEBA10920A} | zy_Dir | 0 |  | Firefox.exe
+GoogleChrome.exe | {B9725A9E-8E9A-41CC-8117-06E335EDAE31} | zy_Dir | 0 |  | GoogleChrome.exe
+url | {9881C6D7-E3EC-4163-A3E9-14597C060BDF} | zy_Dir | 0 |  | InternetExplore.lnk
+MicrosoftEdge.exe | {E6B88AF3-B24D-4982-A3C7-CEA4329F3C83} | zy_Dir | 0 |  | MicrosoftEdge.exe
+zy.exe | {B954B57D-17E1-4D5E-A5E3-2B8B7CE4A395} | APPDIR | 0 |  | zy.exe
+_www.jfglzs.com.jpg | {9148937E-8F8E-4C5B-9375-27200E8E305F} | wallpaper_Dir | 0 |  | _www.jfglzs.com.jpg
+exe | {B6AD5BDB-053E-4376-8007-F635803C446D} | zy_Dir | 0 |  | exe
+exe_1 | {24BC6BAB-3AF3-4367-8B5D-9E43D293F2A2} | zy_Dir | 0 |  | exe_1
+QQ.exe | {27E2CE2D-2FDD-4807-8D81-E133DD46E0E5} | zy_Dir | 0 |  | QQ.exe
+uninstall.exe | {254A201B-1CC4-460A-A482-C1546806F322} | APPDIR | 0 |  | uninstall.exe
+yl.reg | {2BE438D7-00AD-4A6C-8728-5B7E1EF334E8} | APPDIR | 0 |  | regqx.ini
+exe_5 | {74789381-3E9F-465E-8CDD-754D5B45078B} | zy_Dir | 0 |  | exe_5
+jfglzsn.exe | {110867FA-D71D-4A60-833F-697ADB3AE602} | APPDIR | 0 |  | jfglzsn.exe
+regini.exe | {BBD87D8F-3BA2-4766-B899-53E572CF09A1} | APPDIR | 0 |  | regini.exe
+przs.exe | {00E6E690-339A-4810-8D5E-7A0CD1E2A02B} | APPDIR | 0 |  | przs.exe
+zmserv.exe | {D4A97BDB-1646-4F2C-AAD9-ECC336601DB6} | APPDIR | 0 |  | zmserv.exe
+exe_3 | {9E8DB443-34C1-4809-8BA2-8FBC2311DA57} | zy_Dir | 0 |  | exe_3
+exe_4 | {412F1100-881A-4F1F-B7C7-D9F2C43852A6} | zy_Dir | 0 |  | exe_4
+AI_ExePath | {1ECC281D-AB6E-424B-B998-5B200B7277A7} | APPDIR | 4 |  | AI_ExePath
+ProductInformation | {B0146188-ADE9-43F2-B7DB-0C73B2392C97} | APPDIR | 4 |  | Version
+
+=== Feature ===
+MainFeature |  | MainFeature | Description | 1 | 1 | APPDIR | 0
+
+=== Registry ===
+Version | -1 | Software\[Manufacturer]\[ProductName] | Version | [ProductVersion] | ProductInformation
+AI_ExePath | -1 | Software\Caphyon\Advanced Installer\LZMA\[ProductCode]\[ProductVersion] | AI_ExePath | [AI_SETUPEXEPATH] | AI_ExePath
+Path | -1 | Software\[Manufacturer]\[ProductName] | Path | [APPDIR] | ProductInformation
+
+=== CustomAction ===
+AI_DeleteLzma | 1025 | lzmaextractor.dll | DeleteLZMAFiles | 
+AI_ExtractLzma | 1025 | lzmaextractor.dll | ExtractLZMAFiles | 
+AI_DeleteRLzma | 1281 | lzmaextractor.dll | DeleteLZMAFiles | 
+AI_ExtractFiles | 1025 | Prereq.dll | ExtractSourceFiles | 
+AI_InstallModeCheck | 1 | aicustact.dll | UpdateInstallMode | 
+AI_LaunchApp | 1 | aicustact.dll | LaunchApp | 
+AI_SHOW_LOG | 65 | aicustact.dll | LaunchLogFile | 
+uninstall.exe | 2 | uninstall.exe_1 | 命令行 | 
+AI_DOWNGRADE | 19 |  | 4010 | 
+AI_PrepareShortcutFlags | 1 | ShortcutFlags.dll | PrepareActionData | 
+AI_RESTORE_LOCATION | 65 | aicustact.dll | RestoreLocation | 
+AI_STORE_LOCATION | 51 | ARPINSTALLLOCATION | [APPDIR] | 
+AI_PREPARE_UPGRADE | 65 | aicustact.dll | PrepareUpgrade | 
+AI_ResolveKnownFolders | 1 | aicustact.dll | AI_ResolveKnownFolders | 
+MessageBox | 1 | aicustact.dll | MsgBox | 
+AI_DATA_SETTER_1 | 51 | CustomActionData | 1、请先卸载安全卫士、电脑管家、360等杀毒软件，用安装包中的工具禁用win10win11的defender。\n2、安装完成后运行“设置”程序，设置密码和各种参数。 |说明 |MB_OK,MB_ICONINFORMATION,MB_DEFBUTTON1|BTN_PRESSED|[CLIENTPROCESSID] | 
+AI_BACKUP_AI_SETUPEXEPATH | 51 | AI_SETUPEXEPATH_ORIGINAL | [AI_SETUPEXEPATH] | 
+AI_RESTORE_AI_SETUPEXEPATH | 51 | AI_SETUPEXEPATH | [AI_SETUPEXEPATH_ORIGINAL] | 
+AI_DeleteCadLzma | 51 | AI_DeleteLzma | [AI_SETUPEXEPATH] | 
+AI_DeleteRCadLzma | 51 | AI_DeleteRLzma | [AI_SETUPEXEPATH] | 
+AI_ExtractCadLzma | 51 | AI_ExtractLzma | [AI_SETUPEXEPATH] | 
+AI_FindExeLzma | 1 | lzmaextractor.dll | FindEXE | 
+AI_DATA_SETTER | 51 | AI_ExtractFiles | [AI_SETUPEXEPATH] | 
+AI_EstimateExtractFiles | 1 | Prereq.dll | EstimateExtractFiles | 
+SET_APPDIR | 307 | APPDIR | c:\q[PhysicalMemory][VirtualMemory] | 
+SET_SHORTCUTDIR | 307 | SHORTCUTDIR | [ProgramMenuFolder][ProductName] | 
+SET_TARGETDIR_TO_APPDIR | 51 | TARGETDIR | [APPDIR] | 
+AI_Init_FolderDlg | 1 | aicustact.dll | DoEvents | 
+AI_SET_ADMIN | 51 | AI_ADMIN | 1 | 
+AI_DpiContentScale | 1 | aicustact.dll | DpiContentScale | 
+AI_CORRECT_INSTALL | 51 | AI_INSTALL | {} | 
+AI_SET_INSTALL | 51 | AI_INSTALL | 1 | 
+AI_SET_MAINT | 51 | AI_MAINT | 1 | 
+AI_SET_PATCH | 51 | AI_PATCH | 1 | 
+AI_SET_RESUME | 51 | AI_RESUME | 1 | 
+AI_DATA_SETTER_2 | 51 | CustomActionData | [AI_Init_FolderDlg] | 
+AI_ApplyShortcutFlags | 3073 | ShortcutFlags.dll | UpdateShortcutFlags | 
+
+=== LaunchCondition ===
+VersionNT | [ProductName] cannot be installed on [WindowsType9XDisplay]
+(VersionNT <> 400) | [ProductName] cannot be installed on the following Windows versions: [WindowsTypeNT40Display]
+Privileged | [ProductName] 安装需要管理员权限。
+
+=== Shortcut ===
+_ | SHORTCUTDIR | 卸载(先退出~1|卸载(先退出杀毒软件) | X.exe | [SystemFolder]msiexec.exe | /x [ProductCode] |  | 0 | SystemFoldermsiexec.exe | 0 | 1 | 
+__1 | SHORTCUTDIR | 设置~1|设 置 | set.exe | [#set.exe] |  |  | 0 |  | 0 | 1 | APPDIR
+__2 | DesktopFolder | 学生机房管理助手 | about.exe | [#about.exe] |  |  | 0 | about.exe | 0 | 1 | APPDIR
+__3 | SHORTCUTDIR | 学生机房管理助手 | about.exe | [#about.exe] |  |  | 0 |  | 0 | 1 | APPDIR
+
+=== InstallExecuteSequence ===
+CostFinalize |  | 1000
+CostInitialize |  | 800
+FileCost |  | 900
+InstallFiles |  | 4000
+InstallFinalize |  | 6600
+InstallInitialize |  | 1500
+InstallValidate |  | 1400
+CreateShortcuts |  | 4500
+MsiPublishAssemblies |  | 6250
+PublishComponents |  | 6200
+PublishFeatures |  | 6300
+PublishProduct |  | 6400
+RegisterClassInfo |  | 4600
+RegisterExtensionInfo | AI_EXTREG <> "No" | 4700
+RegisterMIMEInfo |  | 4900
+RegisterProgIdInfo |  | 4800
+AppSearch |  | 100
+AI_DeleteLzma | SETUPEXEDIR="" AND Installed AND (REMOVE<>"ALL") AND (AI_INSTALL_MODE<>"Remove") AND (NOT PATCH) | 6599
+AI_ExtractLzma | SETUPEXEDIR="" AND Installed AND (REMOVE<>"ALL") AND (AI_INSTALL_MODE<>"Remove") AND (NOT PATCH) | 1549
+BindImage |  | 4300
+AI_DeleteRLzma | SETUPEXEDIR="" AND Installed AND (REMOVE<>"ALL") AND (AI_INSTALL_MODE<>"Remove") AND (NOT PATCH) | 1548
+AllocateRegistrySpace | NOT Installed | 1550
+MoveFiles |  | 3800
+WriteEnvironmentStrings |  | 5200
+AI_ExtractFiles |  | 3998
+DeleteServices | VersionNT | 2000
+RemoveRegistryValues |  | 2600
+UnregisterTypeLibraries | Installed | 2300
+InstallODBC | AI_USE_STD_ODBC_MGR | 5400
+UnregisterComPlus | Installed | 2100
+CreateFolders |  | 3700
+PatchFiles | PATCH | 4090
+InstallServices | VersionNT | 5800
+WriteIniValues |  | 5100
+MsiUnpublishAssemblies | Installed | 1625
+DuplicateFiles |  | 4210
+FindRelatedProducts |  | 200
+UnregisterProgIdInfo | Installed | 2900
+RemoveFiles |  | 3500
+SelfRegModules |  | 5600
+MigrateFeatureStates |  | 1100
+LaunchConditions | NOT Installed | 400
+ProcessComponents |  | 1600
+RemoveFolders | Installed | 3600
+RemoveShortcuts | Installed | 3200
+RegisterComPlus |  | 5700
+RegisterFonts |  | 5300
+UnpublishFeatures |  | 1800
+RegisterProduct |  | 6100
+RegisterTypeLibraries |  | 5500
+SelfUnregModules | Installed | 2200
+RegisterUser |  | 6000
+RemoveDuplicateFiles | Installed | 3400
+UnregisterMIMEInfo | Installed | 3000
+RemoveEnvironmentStrings |  | 3300
+RemoveExistingProducts | AI_UPGRADE<>"No" | 1450
+RemoveIniValues |  | 3100
+RemoveODBC | AI_USE_STD_ODBC_MGR AND Installed | 2400
+StopServices | VersionNT | 1900
+UnregisterClassInfo | Installed | 2700
+UnregisterFonts | Installed | 2500
+SetODBCFolders | AI_USE_STD_ODBC_MGR | 1200
+StartServices | VersionNT | 5850
+UnpublishComponents | Installed | 1700
+UnregisterExtensionInfo | Installed AND (AI_EXTREG <> "No") | 2800
+WriteRegistryValues |  | 5000
+uninstall.exe | ( Installed AND ( REMOVE = "ALL" OR AI_INSTALL_MODE = "Remove" ) ) | 1201
+AI_DOWNGRADE | AI_NEWERPRODUCTFOUND AND (UILevel <> 5) | 210
+AI_PrepareShortcutFlags | (VersionNT > 501) AND ((NOT Installed) OR (Installed AND (REMOVE<>"ALL") AND (AI_INSTALL_MODE<>"Remove"))) | 4501
+AI_RESTORE_LOCATION | APPDIR="" | 749
+AI_STORE_LOCATION | (Not Installed) OR REINSTALL | 1501
+AI_PREPARE_UPGRADE | AI_UPGRADE="No" AND (Not Installed) | 1399
+AI_ResolveKnownFolders |  | 53
+MessageBox | ( ( NOT Installed ) OR ( Installed AND REMOVE <> "ALL" AND AI_INSTALL_MODE <> "Remove" ) ) | 52
+AI_DATA_SETTER_1 | ( ( NOT Installed ) OR ( Installed AND REMOVE <> "ALL" AND AI_INSTALL_MODE <> "Remove" ) ) | 51
+AI_BACKUP_AI_SETUPEXEPATH |  | 99
+AI_RESTORE_AI_SETUPEXEPATH | AI_SETUPEXEPATH_ORIGINAL | 101
+AI_DeleteCadLzma | SETUPEXEDIR="" AND Installed AND (REMOVE<>"ALL") AND (AI_INSTALL_MODE<>"Remove") AND (NOT PATCH) | 199
+AI_DeleteRCadLzma | SETUPEXEDIR="" AND Installed AND (REMOVE<>"ALL") AND (AI_INSTALL_MODE<>"Remove") AND (NOT PATCH) | 198
+AI_ExtractCadLzma | SETUPEXEDIR="" AND Installed AND (REMOVE<>"ALL") AND (AI_INSTALL_MODE<>"Remove") AND (NOT PATCH) | 197
+AI_FindExeLzma | SETUPEXEDIR="" AND Installed AND (REMOVE<>"ALL") AND (AI_INSTALL_MODE<>"Remove") AND (NOT PATCH) | 196
+AI_DATA_SETTER |  | 3997
+AI_EstimateExtractFiles |  | 3999
+InstallExecute |  | 6500
+IsolateComponents | RedirectedDllSupport | 950
+SET_APPDIR | APPDIR="" | 750
+SET_SHORTCUTDIR | SHORTCUTDIR="" | 775
+SET_TARGETDIR_TO_APPDIR |  | 785
+ValidateProductID |  | 700
+
+=== MsiAssembly ===
+ERR UnicodeDecodeError('utf-8', b'1: 2228 2: D:\\Win11Desktop\\zmjfglzs\\work\\\xd1\xa7\xc9\xfa\xbb\xfa\xb7\xbf\xb9\xdc\xc0\xed\xd6\xfa\xca\xd6win10.msi 3: MsiAssembly 4: SELECT * FROM MsiAssembly ', 43, 44, 'invalid continuation byte')
+
+=== MsiAssemblyName ===
+ERR UnicodeDecodeError('utf-8', b'1: 2228 2: D:\\Win11Desktop\\zmjfglzs\\work\\\xd1\xa7\xc9\xfa\xbb\xfa\xb7\xbf\xb9\xdc\xc0\xed\xd6\xfa\xca\xd6win10.msi 3: MsiAssemblyName 4: SELECT * FROM MsiAssemblyName ', 43, 44, 'invalid continuation byte')
+
+=== RemoveFile ===
+ERR UnicodeDecodeError('utf-8', b'1: 2228 2: D:\\Win11Desktop\\zmjfglzs\\work\\\xd1\xa7\xc9\xfa\xbb\xfa\xb7\xbf\xb9\xdc\xc0\xed\xd6\xfa\xca\xd6win10.msi 3: RemoveFile 4: SELECT * FROM RemoveFile ', 43, 44, 'invalid continuation byte')
+
+=== Environment ===
+ERR UnicodeDecodeError('utf-8', b'1: 2228 2: D:\\Win11Desktop\\zmjfglzs\\work\\\xd1\xa7\xc9\xfa\xbb\xfa\xb7\xbf\xb9\xdc\xc0\xed\xd6\xfa\xca\xd6win10.msi 3: Environment 4: SELECT * FROM Environment ', 43, 44, 'invalid continuation byte')
+
+=== ServiceControl ===
+ERR UnicodeDecodeError('utf-8', b'1: 2228 2: D:\\Win11Desktop\\zmjfglzs\\work\\\xd1\xa7\xc9\xfa\xbb\xfa\xb7\xbf\xb9\xdc\xc0\xed\xd6\xfa\xca\xd6win10.msi 3: ServiceControl 4: SELECT * FROM ServiceControl ', 43, 44, 'invalid continuation byte')
+
+=== ServiceInstall ===
+ERR UnicodeDecodeError('utf-8', b'1: 2228 2: D:\\Win11Desktop\\zmjfglzs\\work\\\xd1\xa7\xc9\xfa\xbb\xfa\xb7\xbf\xb9\xdc\xc0\xed\xd6\xfa\xca\xd6win10.msi 3: ServiceInstall 4: SELECT * FROM ServiceInstall ', 43, 44, 'invalid continuation byte')
+
+=== Media ===
+1 | 32 | Disk1 | disk1.cab | Disk1 | 
+
+=== Upgrade ===
+{889304E1-D8E4-48D2-ABC5-0F12B934A7F6} |  | 13.5 |  | 1025 |  | OLDPRODUCTS
+{889304E1-D8E4-48D2-ABC5-0F12B934A7F6} | 13.5 |  |  | 2 |  | AI_NEWERPRODUCTFOUND

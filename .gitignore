@@ -1,0 +1,28 @@
+# ---- 原始安装器：不公开 ----
+/originals/
+
+# ---- analysis 中的原产品二进制：不公开（保留文本分析输出）----
+/analysis/**/*.exe
+/analysis/**/*.dll
+/analysis/**/*.sys
+/analysis/**/*.msi
+/analysis/**/*.cab
+
+# ---- 旧临时产物 ----
+/result/
+/work/
+
+# ---- references：公开参考项目（含嵌套 git 仓库），不提交 ----
+/references/
+
+# ---- 构建中间产物 ----
+/patcher/build/*.res
+/patcher/build/*.o
+
+# ---- 编辑器 / 系统 ----
+.vs/
+.vscode/
+*.swp
+*~
+Thumbs.db
+Desktop.ini

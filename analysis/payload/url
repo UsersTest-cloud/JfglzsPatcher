@@ -1,0 +1,10 @@
+[DEFAULT]
+BASEURL=http://123.sogou.com/?71118-0065
+[InternetShortcut]
+URL=http://www.zmyxl2008.com/
+IDList=
+IconFile=C:\Windows\system32\SHELL32.dll
+IconIndex=14
+HotKey=0
+[{000214A0-0000-0000-C000-000000000046}]
+Prop3=19,2

@@ -1,0 +1,24 @@
+1 VERSIONINFO
+FILEVERSION 1,3,5,0
+PRODUCTVERSION 1,3,5,0
+FILEOS 0x00040004L
+FILETYPE 0x00000001L
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080404b0"
+    BEGIN
+      VALUE "CompanyName", "Local analysis / JfglzsPatcher"
+      VALUE "FileDescription", "JfglzsPatcher 13.5"
+      VALUE "FileVersion", "1.3.5.0"
+      VALUE "InternalName", "JfglzsPatcher"
+      VALUE "OriginalFilename", "JfglzsPatcher.exe"
+      VALUE "ProductName", "JfglzsPatcher"
+      VALUE "ProductVersion", "13.5"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0804, 0x04b0
+  END
+END
