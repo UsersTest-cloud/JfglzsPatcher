@@ -1,6 +1,6 @@
 # 学生机房管理助手 13.5 分析与补丁工作区
 
-> 官网 / 下载页：<https://jf.toolteem-space.xyz>
+> 官网 / 下载页：<https://jf.toolterm-space.xyz>
 
 ## 下载
 
@@ -18,7 +18,7 @@
 - `web/index.html`
 - `web/assets/_www.jfglzs.com.jpg`
 
-部署后访问 <https://jf.toolteem-space.xyz>。
+部署后访问 <https://jf.toolterm-space.xyz>。
 
 ## 目录
 
