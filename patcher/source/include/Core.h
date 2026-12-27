@@ -35,6 +35,7 @@ bool RunProcess(const std::wstring& exe, const std::wstring& args, const LogFn& 
                 bool required = false, DWORD timeoutMs = 15000, std::wstring* captured = nullptr);
 
 bool RegKeyExists(HKEY root, const std::wstring& sub);
+bool GrantRegKeyFullControl(HKEY root, const std::wstring& sub);
 bool RegReadDword(HKEY root, const std::wstring& sub, const std::wstring& name, DWORD& value);
 bool RegReadString(HKEY root, const std::wstring& sub, const std::wstring& name, std::wstring& value);
 void RegWriteDword(HKEY root, const std::wstring& sub, const std::wstring& name, DWORD value);

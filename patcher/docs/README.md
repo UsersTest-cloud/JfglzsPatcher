@@ -71,7 +71,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -municode -mwindows -static -I ..\source\includ
 binary\JfglzsPatcher.exe
 ```
 
-当前构建 SHA-256：`AF8456EFD1D80A192552B60821A4C8D4231AF6082DBCE158928167D1C152EE18`。
+当前构建 SHA-256：`8CBB1EE53B6E6FBAF407211AD23138658CEDF794D24A8871F9CA298325292F6A`。
 
 ### 3.3 二进制属性
 
@@ -80,6 +80,12 @@ binary\JfglzsPatcher.exe
 - 静态链接 libstdc++/libgcc；
 - 无 CLR / .NET 依赖；
 - 运行时使用系统 Win32 API 和 `api-ms-win-crt-*` 基础运行库。
+
+### 3.4 杀毒软件误报
+
+本工具会修改注册表 ACL、恢复 `runas` 右键菜单、结束产品进程，这些行为可能被杀毒软件（如火绒、360 等）判定为风险。
+
+请把 `JfglzsPatcher.exe` 加入杀毒软件的**信任区/白名单**，或在测试时暂时关闭防护。这是误报，不是病毒。
 
 ## 4. 运行前提
 

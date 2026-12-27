@@ -79,7 +79,7 @@ std::wstring CreateBackup(const std::wstring& reason, const LogFn& log) {
         std::ofstream fs(fs::path(dir) / "sc-usbstor.txt");
         fs << WideToUtf8(captured);
     }
-    RunProcess(L"cmd.exe", L"/c bcdedit /enum", log, false, 5000, &captured);
+    RunProcess(L"bcdedit.exe", L"/enum", log, false, 5000, &captured);
     if (!captured.empty()) {
         std::ofstream fs(fs::path(dir) / "bcdedit.txt");
         fs << WideToUtf8(captured);
@@ -107,6 +107,11 @@ void RestoreBackup(const std::wstring& dir, const LogFn& log) {
         if (e.is_regular_file() && fs::is_directory(dir) && e.path().extension() == L".reg") regs.push_back(e.path());
     }
     std::sort(regs.begin(), regs.end(), [](const fs::path& a, const fs::path& b) { return a.wstring() < b.wstring(); });
+    // 恢复前先修 ACL，否则 reg import 可能被 regini 改过的 DACL 拒绝
+    for (auto sub : {L"SOFTWARE", L"SOFTWARE\\Microsoft\\Internet Explorer\\MAIN",
+                     L"SYSTEM\\CurrentControlSet\\Control\\SafeBoot\\Network"})
+        GrantRegKeyFullControl(HKEY_LOCAL_MACHINE, sub);
+    GrantRegKeyFullControl(HKEY_CURRENT_USER, L"Software\\Microsoft\\Internet Explorer\\Main");
     for (const auto& r : regs) {
         RunProcess(L"reg.exe", L"import \"" + r.wstring() + L"\"", log, false, 20000);
     }

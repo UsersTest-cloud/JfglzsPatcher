@@ -6,6 +6,7 @@
 #include <fstream>
 #include <vector>
 #include <stdexcept>
+#include <aclapi.h>
 
 namespace Patcher {
 const wchar_t* kRunName = L"JfglzsPatcher-Enforce";
@@ -248,10 +249,13 @@ bool RegReadString(HKEY root, const std::wstring& sub, const std::wstring& name,
 
 void RegWriteDword(HKEY root, const std::wstring& sub, const std::wstring& name, DWORD value) {
     HKEY k = nullptr;
-    if (RegCreateKeyExW(root, sub.c_str(), 0, nullptr, 0, KEY_SET_VALUE, nullptr, &k, nullptr) == ERROR_SUCCESS) {
-        RegSetValueExW(k, name.c_str(), 0, REG_DWORD, (LPBYTE)&value, sizeof(value));
-        RegCloseKey(k);
+    LONG r = RegCreateKeyExW(root, sub.c_str(), 0, nullptr, 0, KEY_SET_VALUE, nullptr, &k, nullptr);
+    if (r != ERROR_SUCCESS) {
+        // ACL 被 regini 改动时这里会失败；交给调用方的 RepairAcl 处理
+        return;
     }
+    RegSetValueExW(k, name.c_str(), 0, REG_DWORD, (LPBYTE)&value, sizeof(value));
+    RegCloseKey(k);
 }
 
 void RegWriteString(HKEY root, const std::wstring& sub, const std::wstring& name, const std::wstring& value) {
@@ -271,4 +275,54 @@ void RegDeleteValue(HKEY root, const std::wstring& sub, const std::wstring& name
 }
 
 void RegDeleteTree(HKEY root, const std::wstring& sub) { RegDeleteTreeW(root, sub.c_str()); }
+
+// 产品用 regini 改过这些键的 ACL（HKLM\SOFTWARE [1 7 17] 等）。
+// 以管理员身份重新打开并写入 DACL：授予 Administrators 完全控制，并去掉 DENY。
+bool GrantRegKeyFullControl(HKEY root, const std::wstring& sub) {
+    HKEY k = nullptr;
+    LONG r = RegOpenKeyExW(root, sub.c_str(), 0, READ_CONTROL | WRITE_DAC, &k);
+    if (r != ERROR_SUCCESS) return false;
+
+    DWORD len = 0;
+    r = RegGetKeySecurity(k, DACL_SECURITY_INFORMATION, nullptr, &len);
+    bool ok = false;
+    if (r == ERROR_INSUFFICIENT_BUFFER && len > 0) {
+        std::vector<BYTE> buf(len);
+        r = RegGetKeySecurity(k, DACL_SECURITY_INFORMATION, (PSECURITY_DESCRIPTOR)buf.data(), &len);
+        if (r == ERROR_SUCCESS) {
+            PACL oldDacl = nullptr;
+            BOOL present = FALSE, defaulted = FALSE;
+            if (GetSecurityDescriptorDacl((PSECURITY_DESCRIPTOR)buf.data(), &present, &oldDacl, &defaulted)) {
+                SID_IDENTIFIER_AUTHORITY nt = SECURITY_NT_AUTHORITY;
+                PSID admins = nullptr;
+                if (AllocateAndInitializeSid(&nt, 2, SECURITY_BUILTIN_DOMAIN_RID, DOMAIN_ALIAS_RID_ADMINS,
+                                             0, 0, 0, 0, 0, 0, &admins)) {
+                    PEXPLICIT_ACCESS_W ea = nullptr;
+                    ea = (PEXPLICIT_ACCESS_W)LocalAlloc(LMEM_ZEROINIT, sizeof(EXPLICIT_ACCESS_W));
+                    if (ea) {
+                        ea->grfAccessPermissions = GENERIC_ALL;
+                        ea->grfAccessMode = GRANT_ACCESS;
+                        ea->grfInheritance = SUB_CONTAINERS_AND_OBJECTS_INHERIT;
+                        ea->Trustee.TrusteeForm = TRUSTEE_IS_SID;
+                        ea->Trustee.TrusteeType = TRUSTEE_IS_GROUP;
+                        ea->Trustee.ptstrName = (LPWSTR)admins;
+                        PACL newDacl = nullptr;
+                        if (SetEntriesInAclW(1, ea, oldDacl, &newDacl) == ERROR_SUCCESS && newDacl) {
+                            SECURITY_DESCRIPTOR nsd{};
+                            if (InitializeSecurityDescriptor(&nsd, SECURITY_DESCRIPTOR_REVISION) &&
+                                SetSecurityDescriptorDacl(&nsd, TRUE, newDacl, FALSE)) {
+                                ok = (RegSetKeySecurity(k, DACL_SECURITY_INFORMATION, &nsd) == ERROR_SUCCESS);
+                            }
+                            LocalFree(newDacl);
+                        }
+                        LocalFree(ea);
+                    }
+                    FreeSid(admins);
+                }
+            }
+        }
+    }
+    RegCloseKey(k);
+    return ok;
+}
 }

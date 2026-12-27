@@ -35,11 +35,16 @@
 - `build.ps1` 新增编译 `hotkey.rc` → `hotkey.res`，并与 `app.res` 一起链接。
 - 修复“设置热键”点击无反应：此前 `hotkey.res` 编译后未重新链接进 EXE，`.rsrc` 里没有 DIALOG 资源；同时为 `hotkey.rc` 添加 `#pragma code_page(65001)` 防止中文乱码。
 - 修复设置热键点“确定”后崩溃（0xc0000005）：`HotkeyDlgProc` 原先在 `WM_NCCREATE` 里取 `lpCreateParams`，但 `DialogBoxParamW` 的参数是通过 `WM_INITDIALOG` 的 `lParam` 传入的，导致 `GWLP_USERDATA` 为空指针；改为在 `WM_INITDIALOG` 保存状态。
+- 修复“安装后要重启才生效”：产品用 `regini` 改过 `HKLM\SOFTWARE`、IE、`SafeBoot\Network` 的注册表 ACL，补丁写策略被静默拒绝。新增 `GrantRegKeyFullControl()` + `RepairAcl()`，在安装/卸载/暴力卸载/回滚前先修 ACL。
+- 恢复被产品删除的 `runas`/`runas2` 右键菜单键（`RestoreRunAsMenu()`）。
+- `cmd.exe /c bcdedit /enum` 改为直接 `bcdedit.exe /enum`（`cmd` 被 `DisableCMD=1` 禁用）。
+- 暴力卸载的 `msiexec /x` 放到后台线程（`StartMsiexecThread()`），不再阻塞主线程；卸载补丁/暴力卸载改为 `RunActionAsync()` 后台执行，主界面继续响应。
 - 重新生成 release 图片伪装包（含新 EXE）并覆盖上传。
+- 火绒等杀毒软件可能误报（改注册表 ACL、写 runas 键属于敏感行为）。请在火绒“信任区”里把 `JfglzsPatcher.exe` 加入白名单，或暂时关闭防护后再运行。
 - 最新构建 SHA-256：
 
 ```text
-AF8456EFD1D80A192552B60821A4C8D4231AF6082DBCE158928167D1C152EE18
+8CBB1EE53B6E6FBAF407211AD23138658CEDF794D24A8871F9CA298325292F6A
 ```
 
 

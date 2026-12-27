@@ -123,6 +123,44 @@ static void RestoreHostsFromBackup(const std::wstring& backup, const LogFn& log)
     RunProcess(L"ipconfig.exe", L"/flushdns", log, false, 5000);
 }
 
+namespace {
+struct MsiexecCtx {
+    LogFn log;
+    std::wstring code;
+};
+DWORD WINAPI MsiexecThreadProc(LPVOID param) {
+    MsiexecCtx* ctx = (MsiexecCtx*)param;
+    ctx->log(L"msiexec 后台开始: /x " + ctx->code);
+    RunProcess(L"msiexec.exe", L"/x " + ctx->code + L" /qn /norestart", ctx->log, false, 60000);
+    ctx->log(L"msiexec 后台结束");
+    delete ctx;
+    return 0;
+}
+}
+
+HANDLE StartMsiexecThread(const LogFn& log) {
+    MsiexecCtx* ctx = new MsiexecCtx{log, std::wstring(kProductCode)};
+    HANDLE h = CreateThread(nullptr, 0, MsiexecThreadProc, ctx, 0, nullptr);
+    if (!h) delete ctx;
+    return h;
+}
+
+static void RepairAcl(const LogFn& log) {
+    // regini 改过 ACL 的键：HKLM\SOFTWARE / IE / SafeBoot\Network
+    struct Target { HKEY root; const wchar_t* sub; };
+    const Target targets[] = {
+        {HKEY_LOCAL_MACHINE, L"SOFTWARE"},
+        {HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Internet Explorer\\MAIN"},
+        {HKEY_CURRENT_USER, L"Software\\Microsoft\\Internet Explorer\\Main"},
+        {HKEY_LOCAL_MACHINE, L"SYSTEM\\CurrentControlSet\\Control\\SafeBoot\\Network"},
+    };
+    int ok = 0;
+    for (const auto& t : targets) {
+        if (GrantRegKeyFullControl(t.root, t.sub)) ++ok;
+    }
+    log(L"已修复注册表 ACL（HKLM\\SOFTWARE / IE / SafeBoot\\Network）成功 " + std::to_wstring(ok) + L"/4");
+}
+
 static void RestoreAccess(const LogFn& log) {
     RegWriteDword(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System", L"EnableLUA", 1);
     RegDeleteValue(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System", L"HideFastUserSwitching");
@@ -166,6 +204,34 @@ static void RestoreBrowserPolicies(const LogFn& log) {
     RegWriteDword(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Policies\\Mozilla\\Firefox", L"BlockAboutDownloads", 0);
     RegWriteDword(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Policies\\Mozilla\\Firefox", L"DeveloperToolsAvailability", 0);
     log(L"已恢复浏览器下载/开发者工具策略");
+}
+
+// 产品通过 yl.wav 的注册表脚本删过这些 runas 右键菜单键（运行/以管理员身份运行入口）。
+// 恢复它们，否则用户无法再“以管理员身份运行”补丁。
+static void RestoreRunAsMenu(const LogFn& log) {
+    // HKCR\*\shell\runas -> command: "runas"
+    struct Entry { const wchar_t* key; const wchar_t* icon; const wchar_t* command; };
+    const Entry entries[] = {
+        {L"*\\shell\\runas", nullptr, L"\"%1\" %*"},
+        {L"exefile\\shell\\runas2", nullptr, L"\"%1\" %*"},
+        {L"Directory\\shell\\runas", nullptr, L"\"%V\""},
+    };
+    int fixed = 0;
+    for (const auto& e : entries) {
+        HKEY k = nullptr;
+        if (RegCreateKeyExW(HKEY_CLASSES_ROOT, e.key, 0, nullptr, 0, KEY_SET_VALUE, nullptr, &k, nullptr) == ERROR_SUCCESS) {
+            const wchar_t label[] = L"runas";
+            RegSetValueExW(k, nullptr, 0, REG_SZ, (LPBYTE)label, (DWORD)(sizeof(label)));
+            const wchar_t empty[] = L"";
+            RegSetValueExW(k, L"hasLUAShield", 0, REG_SZ, (LPBYTE)empty, (DWORD)(sizeof(empty)));
+            RegCloseKey(k);
+            ++fixed;
+        }
+        std::wstring cmdKey = std::wstring(e.key) + L"\\command";
+        RegWriteString(HKEY_CLASSES_ROOT, cmdKey, L"", e.command);
+        RegWriteDword(HKEY_CLASSES_ROOT, std::wstring(e.key), L"NoOpen", 0);
+    }
+    log(L"已恢复 runas/runas2 右键菜单键 " + std::to_wstring(fixed) + L"/3");
 }
 
 static void DeleteIFEO(const LogFn& log) {
@@ -222,6 +288,8 @@ void InstallPatch(const LogFn& log) {
     DeleteProductRun(log);
     DeleteHiddenBackup(log);
     DeleteRandomCopies(log);
+    RepairAcl(log);
+    RestoreRunAsMenu(log);
     DeleteProductKeys(log);
     RestoreHostsFromBackup(backup, log);
     RestoreAccess(log);
@@ -241,6 +309,8 @@ void RemovePatch(const LogFn& log) {
     DeleteProductRun(log);
     DeleteHiddenBackup(log);
     DeleteRandomCopies(log);
+    RepairAcl(log);
+    RestoreRunAsMenu(log);
     RestoreHostsFromBackup(backup, log);
     RestoreAccess(log);
     RestoreUsb(log);
@@ -258,6 +328,8 @@ void RemoveProduct(const LogFn& log) {
     DeleteProductRun(log);
     DeleteHiddenBackup(log);
     DeleteRandomCopies(log);
+    RepairAcl(log);
+    RestoreRunAsMenu(log);
     DeleteDirectories(log);
     RestoreHostsFromBackup(backup, log);
     RestoreAccess(log);
@@ -266,10 +338,9 @@ void RemoveProduct(const LogFn& log) {
     RestoreBrowserPolicies(log);
     DeleteProductKeys(log);
     DeleteIFEO(log);
-    std::wstring code = kProductCode;
-    RunProcess(std::wstring(L"msiexec.exe"), L"/x " + code + L" /qn /norestart", log, false, 60000);
-    RunProcess(std::wstring(L"msiexec.exe"), L"/x " + code + L" /qn /norestart", log, false, 60000);
-    log(L"暴力卸载完成。备份: " + backup);
+    HANDLE h = StartMsiexecThread(log);
+    if (h) CloseHandle(h);
+    log(L"暴力卸载完成（MSI 卸载在后台执行）。备份: " + backup);
 }
 
 void RollbackLatest(const LogFn& log) {

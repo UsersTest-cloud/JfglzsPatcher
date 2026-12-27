@@ -18,6 +18,13 @@ static DWORD g_currentVk = 0x38;
 const UINT WM_APP_HOTKEY = WM_APP + 1;
 static const int HOTKEY_ID = 0x4A46;
 
+static const UINT WM_APP_ACTION_DONE = WM_APP + 2;
+struct ActionCtx {
+    std::wstring name;
+    std::function<void()> action;
+};
+static ActionCtx* g_action = nullptr;
+
 enum Command {
     CMD_INSTALL = 101,
     CMD_REMOVE_PATCH = 102,
@@ -160,6 +167,40 @@ static void RunAction(const std::wstring& name, const std::function<void()>& act
     SetBusy(false);
 }
 
+// 卸载类动作放后台线程执行，主线程保持响应（msiexec 等会阻塞较久）。
+static DWORD WINAPI ActionThreadProc(LPVOID param) {
+    ActionCtx* ctx = (ActionCtx*)param;
+    try {
+        ctx->action();
+    } catch (...) {
+    }
+    PostMessageW(g_window, WM_APP_ACTION_DONE, 0, (LPARAM)ctx);
+    return 0;
+}
+
+static void RunActionAsync(const std::wstring& name, const std::function<void()>& action) {
+    if (!IsAdmin()) {
+        MessageBoxW(g_window, L"请右键本程序，选择“以管理员身份运行”。", APP_TITLE, MB_ICONWARNING);
+        return;
+    }
+    if (g_action) {
+        MessageBoxW(g_window, L"已有操作正在进行，请稍候。", APP_TITLE, MB_ICONINFORMATION);
+        return;
+    }
+    SetBusy(true);
+    SetStatusText(g_status, L"状态：" + name + L" 正在执行（后台）……");
+    g_logger(name + L" 开始");
+    ActionCtx* ctx = new ActionCtx{name, action};
+    g_action = ctx;
+    HANDLE h = CreateThread(nullptr, 0, ActionThreadProc, ctx, 0, nullptr);
+    if (!h) {
+        g_action = nullptr;
+        delete ctx;
+        SetBusy(false);
+        SetStatusText(g_status, L"状态：无法启动线程");
+    }
+}
+
 static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     switch (msg) {
     case WM_COMMAND: {
@@ -168,11 +209,11 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             RunAction(L"安装补丁", [&]() { InstallPatch(g_logger); });
             return 0;
         case CMD_REMOVE_PATCH:
-            RunAction(L"卸载补丁", [&]() { RemovePatch(g_logger); });
+            RunActionAsync(L"卸载补丁", [&]() { RemovePatch(g_logger); });
             return 0;
         case CMD_REMOVE_PRODUCT:
             if (MessageBoxW(hwnd, L"这将停止服务、结束进程、删除产品目录、注册表项并恢复限制设置。\n操作前会写入备份。继续？", L"确认暴力卸载", MB_YESNO | MB_ICONWARNING) == IDYES)
-                RunAction(L"暴力卸载软件", [&]() { RemoveProduct(g_logger); });
+                RunActionAsync(L"暴力卸载软件", [&]() { RemoveProduct(g_logger); });
             return 0;
         case CMD_ROLLBACK:
             RunAction(L"回滚", [&]() { RollbackLatest(g_logger); });
@@ -206,6 +247,17 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             return 0;
         }
         break;
+    case WM_APP_ACTION_DONE: {
+        ActionCtx* ctx = (ActionCtx*)lp;
+        if (ctx) {
+            SetStatusText(g_status, L"状态：" + ctx->name + L" 已完成");
+            g_logger(ctx->name + L" 完成");
+            delete ctx;
+        }
+        g_action = nullptr;
+        SetBusy(false);
+        return 0;
+    }
     case WM_SIZE:
         if (g_log) {
             MoveWindow(g_log, 18, 190, LOWORD(lp) - 36, HIWORD(lp) - 208, TRUE);
