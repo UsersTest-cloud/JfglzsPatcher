@@ -1,8 +1,14 @@
 # 学生机房管理助手 13.5 分析与补丁工作区
 
-仓库只包含说明内容与构建产物之外的源码/分析输出；原产品安装器、原产品二进制和
+> 官网 / 下载页：<https://jf.toolteem-space.xyz>
 
-参考项目不在此仓库中。
+## 下载
+
+成品 EXE 与 release 图片伪装包通过 GitHub Releases 提供，不在仓库中：
+
+- 发布页：<https://github.com/UsersTest-cloud/JfglzsPatcher/releases/tag/v13.5>
+- 图片伪装包：`JfglzsPatcher-13.5-Packed.jpg`
+  - 下载后改后缀为 `.zip`，密码 `123` 解压，得到 `JfglzsPatcher.exe`
 
 ## 目录
 
@@ -15,10 +21,6 @@
 > `originals/`（原始安装器）、`references/`（公开参考项目）、`patcher/binary/`（成品）
 
 > 以及 `analysis/` 中的原产品 `.exe/.dll/.msi/.cab` 均已排除在仓库之外。
-
-## 成品
-
-成品 EXE 与 release 图片伪装包通过 GitHub Releases 提供，不在仓库中。
 
 ## 文档
 
