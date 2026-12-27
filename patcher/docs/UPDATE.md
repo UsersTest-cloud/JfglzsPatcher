@@ -40,7 +40,23 @@
 - `cmd.exe /c bcdedit /enum` 改为直接 `bcdedit.exe /enum`（`cmd` 被 `DisableCMD=1` 禁用）。
 - 暴力卸载的 `msiexec /x` 放到后台线程（`StartMsiexecThread()`），不再阻塞主线程；卸载补丁/暴力卸载改为 `RunActionAsync()` 后台执行，主界面继续响应。
 - 重新生成 release 图片伪装包（含新 EXE）并覆盖上传。
-- 火绒等杀毒软件可能误报（改注册表 ACL、写 runas 键属于敏感行为）。请在火绒“信任区”里把 `JfglzsPatcher.exe` 加入白名单，或暂时关闭防护后再运行。
+- 最新构建 SHA-256：
+
+```text
+8CBB1EE53B6E6FBAF407211AD23138658CEDF794D24A8871F9CA298325292F6A
+```
+
+## 2026-12-27（v1.0 更新说明）
+
+> 应用版本号沿用 13.5（对应产品版本），本次为功能与稳定性更新。
+
+- **修复安装后需重启才生效**：产品 `regini` 改过 `HKLM\SOFTWARE`、`HKLM\SOFTWARE\Microsoft\Internet Explorer\MAIN`、`HKCU\Software\Microsoft\Internet Explorer\Main`、`HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot\Network` 的 ACL，补丁写策略被静默拒绝。
+  - 新增 `GrantRegKeyFullControl()`（`Core.cpp`，`aclapi.h`）与 `RepairAcl()`（`Patch.cpp`）。
+  - 在 `InstallPatch` / `RemovePatch` / `RemoveProduct` / `RestoreBackup` 中先修 ACL 再写策略。
+- **恢复提权入口**：`RestoreRunAsMenu()` 重建被产品删除的 `HKCR\*\shell\runas`、`exefile\shell\runas2`、`Directory\shell\runas` 及其 `command` 子键。
+- **绕过 `DisableCMD`**：`cmd.exe /c bcdedit /enum` 改为 `bcdedit.exe /enum`。
+- **修复主线程阻塞**：`StartMsiexecThread()` 把 `msiexec /x` 放后台线程；卸载补丁/暴力卸载改为后台执行（`RunActionAsync()` + `WM_APP_ACTION_DONE`），主界面保持响应，不再一直转圈。
+- **杀毒误报说明**：修改注册表 ACL、写 runas 键属于敏感行为，火绒/360 等可能误报；请在信任区中加入 `JfglzsPatcher.exe`，或测试时暂时关闭防护。这是误报，不是病毒。
 - 最新构建 SHA-256：
 
 ```text
