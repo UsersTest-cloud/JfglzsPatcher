@@ -71,7 +71,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -municode -mwindows -static -I ..\source\includ
 binary\JfglzsPatcher.exe
 ```
 
-当前构建 SHA-256：`C8E364090822D2DFE86E2E4E587B0C12D4E56E1C756B9BC11D948D7BC5B5601E`。
+当前构建 SHA-256：`567B5947309B79FE268FBBD426E6925FBB7EDD12EE8CC6CEAE85F8D5880816A2`。
 
 ### 3.3 二进制属性
 
